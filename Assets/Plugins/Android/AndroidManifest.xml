@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.openxrapp"
+    android:versionCode="1"
+    android:versionName="1.0"
+    android:installLocation="auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+	<!-- Eliminar permisos innecesarios -->
+	<uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+
+	<application
+        android:label="@string/app_name"
+        android:icon="@mipmap/app_icon"
+        android:allowBackup="false">
+
+		<!-- Solo Quest 3 y posteriores (eureka) -->
+		<meta-data android:name="com.oculus.supportedDevices"
+                   android:value="eureka"
+                   tools:replace="android:value" />
+
+		<!-- OpenXR runtime -->
+		<meta-data android:name="xr_runtime" android:value="OpenXR" />
+
+		<!-- Modo VR-only para Oculus -->
+		<meta-data android:name="com.oculus.intent.category" android:value="vr_only" />
+
+	
+	
+
+		<activity
+            android:name="com.unity3d.player.UnityPlayerActivity"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode"
+            android:launchMode="singleTask"
+            android:resizeableActivity="false"
+            android:exported="true">
+
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+				<category android:name="com.oculus.intent.category.VR" />
+			</intent-filter>
+
+			<!-- Enfocar automáticamente al volver al casco -->
+			<meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+		</activity>
+	</application>
+
+	<!-- Requisitos para apps VR en Oculus -->
+	<uses-feature android:name="android.hardware.vr.headtracking" android:version="1" android:required="true" />
+	<uses-feature android:name="android.hardware.vr.high_performance" android:required="true" />
+</manifest>
